@@ -1,33 +1,36 @@
-# NuruLife — Faithful React Migration
+# NuruLife — Enhanced React Migration
 
-This project mirrors the original static NuruLife HTML/CSS website in React/Vite. It preserves the original page content, section order, CSS, and legacy JavaScript behavior while mapping each HTML page to a clean React Router route.
+A content-faithful React/Vite migration of the original NuruLife website with a refined, consistent UX and branding layer.
 
 ## Routes
-- `/` — original `index.html`
-- `/about` — original `about.html`
-- `/productions` — original `productions.html`
-- `/fellowship` — original `fellowship.html`
-- `/services` — original `services.html`
-- `/blog` — original `blog.html`
-- `/contact` — original `contact.html`
-- `/donations` — original `donations.html`
-- `/nuru` — original legacy `nuru.html`
+- `/` — Home
+- `/about` — About
+- `/productions` — Productions
+- `/fellowship` — Creative Fellowship
+- `/services` — Production Services
+- `/blog` — Blog & Podcast
+- `/contact` — Contact
+- `/donations` — Give & Support
+- `/nuru` — Original legacy Nuru page
 
-## Local development
+## Run locally
 ```bash
 npm install
 npm run dev
 ```
 
-## Production validation
+## Validate and build
 ```bash
 npm run lint
 npm run build
 npm run preview
 ```
 
-## Vercel
-`vercel.json` provides SPA route rewrites. Import the GitHub repository with the Vite preset, build command `npm run build`, and output directory `dist`.
+## Vercel deployment
+The included `vercel.json` supplies SPA rewrites. Use the Vite preset, `npm run build`, and output directory `dist`.
 
-## Fidelity approach
-The original body markup and page-scoped CSS are stored as generated page modules under `src/generated`. Shared original CSS and JavaScript remain under `public/css` and `public/js`. Internal `.html` links were mapped to clean React routes, but visible content was not rewritten.
+## Content fidelity
+The original body markup and page-scoped CSS are stored as generated modules under `src/generated`. Shared original CSS and JavaScript remain under `public/css` and `public/js`. Internal `.html` links map to clean React routes. Visible source content is preserved.
+
+## Enhanced UX and branding
+`public/css/enhancements.css` is a non-destructive presentation layer loaded after the original styles. It improves typography, hierarchy, navigation, spacing, cards, controls, responsive behavior, keyboard focus states, reduced-motion support, and brand consistency without changing the original visible content or route structure.

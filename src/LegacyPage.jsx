@@ -21,6 +21,7 @@ export default function LegacyPage({ page }) {
     style.textContent = page.styles;
     document.head.appendChild(style);
     document.body.className = page.tailwind ? 'bg-white' : '';
+    document.body.dataset.route = location.pathname;
     const cleanups = [];
     if (page.tailwind) {
       const icons = document.createElement('link');
@@ -44,7 +45,7 @@ export default function LegacyPage({ page }) {
       const run = () => { const clean = executeScript(page.inlineScript); if (clean) cleanups.push(clean); };
       if (page.legacy) setTimeout(run, 0); else run();
     }
-    return () => { style.remove(); document.body.className = ''; cleanups.forEach(fn => fn()); };
+    return () => { style.remove(); document.body.className = ''; delete document.body.dataset.route; cleanups.forEach(fn => fn()); };
   }, [page, location.pathname]);
   return <div className="legacy-page" dangerouslySetInnerHTML={{ __html: page.html }} />;
 }
