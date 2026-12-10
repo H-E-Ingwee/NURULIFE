@@ -1,0 +1,6 @@
+import { ArrowRight, Quote } from 'lucide-react';import { Link } from 'react-router-dom';
+export function Eyebrow({children,dark=false}){return <div className={`eyebrow ${dark?'dark':''}`}><span/> {children}</div>}
+export function SectionHead({eyebrow,title,text,center=false,light=false}){return <div className={`section-head ${center?'center':''} ${light?'light':''}`}><Eyebrow dark={light}>{eyebrow}</Eyebrow><h2>{title}</h2>{text&&<p>{text}</p>}</div>}
+export function PageHero({eyebrow,title,text,children}){return <section className="page-hero"><div className="orb one"/><div className="orb two"/><div className="page-hero-inner"><Eyebrow dark>{eyebrow}</Eyebrow><h1>{title}</h1><p>{text}</p>{children}</div></section>}
+export function IconCard({item,index}){const Icon=item.icon;return <article className="icon-card"><div className="card-index">0{index+1}</div><div className="icon-tile"><Icon/></div><h3>{item.title}</h3><p>{item.text}</p>{item.to&&<Link to={item.to}>Explore <ArrowRight size={16}/></Link>}</article>}
+export function QuoteBlock(){return <div className="quote-block"><Quote/><blockquote>“You are the light of the world. A city set on a hill cannot be hidden.”</blockquote><span>Matthew 5:14</span></div>}
